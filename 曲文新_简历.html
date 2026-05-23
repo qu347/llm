@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>曲文新 - 个人简历</title>
+<style>
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #333;
+    background: #e8e8e8;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .page {
+    width: 794px; /* A4 width */
+    min-height: 1123px; /* A4 height */
+    background: #fff;
+    padding: 0;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+  }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    color: #fff;
+    padding: 28px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .header-left {
+    flex: 1;
+  }
+
+  .header-left h1 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 6px;
+  }
+
+  .header-left .contact-row {
+    font-size: 13px;
+    opacity: 0.9;
+    line-height: 2;
+  }
+
+  .header-left .contact-row span {
+    margin-right: 20px;
+  }
+
+  .header-left .subtitle {
+    font-size: 13px;
+    opacity: 0.8;
+    letter-spacing: 1px;
+    margin-top: 2px;
+  }
+
+  /* Photo */
+  .photo-area {
+    flex-shrink: 0;
+    margin-left: 24px;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .photo-box {
+    width: 100px;
+    height: 130px;
+    border: 2px dashed rgba(255,255,255,0.5);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: rgba(255,255,255,0.08);
+    transition: border-color 0.3s;
+  }
+
+  .photo-box:hover {
+    border-color: rgba(255,255,255,0.9);
+  }
+
+  .photo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+  }
+
+  .photo-placeholder {
+    text-align: center;
+    font-size: 12px;
+    opacity: 0.7;
+    line-height: 1.5;
+  }
+
+  .photo-placeholder .icon {
+    font-size: 28px;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .photo-tip {
+    font-size: 11px;
+    opacity: 0.5;
+    text-align: center;
+    margin-top: 6px;
+  }
+
+  .photo-box.has-photo .photo-placeholder {
+    display: none;
+  }
+
+  .photo-box.has-photo img {
+    display: block;
+  }
+
+  .photo-box.has-photo {
+    border: 2px solid rgba(255,255,255,0.6);
+  }
+
+  /* Content */
+  .content {
+    padding: 28px 48px 40px;
+  }
+
+  /* Section */
+  .section {
+    margin-bottom: 22px;
+  }
+
+  .section-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #2c3e50;
+    border-left: 4px solid #3498db;
+    padding-left: 12px;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+  }
+
+  /* Basic Info Grid */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 32px;
+    font-size: 14px;
+  }
+
+  .info-grid .info-item {
+    display: flex;
+  }
+
+  .info-grid .info-label {
+    color: #888;
+    width: 70px;
+    flex-shrink: 0;
+  }
+
+  /* Education */
+  .edu-block {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+  }
+
+  .edu-block .school {
+    font-size: 15px;
+    font-weight: 600;
+    color: #2c3e50;
+  }
+
+  .edu-block .major {
+    color: #666;
+    font-size: 13px;
+    margin-left: 12px;
+  }
+
+  .edu-block .date {
+    color: #999;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .courses {
+    color: #666;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  /* Project / Experience */
+  .project {
+    margin-bottom: 16px;
+  }
+
+  .project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 4px;
+  }
+
+  .project-header .project-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: #2c3e50;
+  }
+
+  .project-header .project-date {
+    font-size: 13px;
+    color: #999;
+    white-space: nowrap;
+  }
+
+  .project-desc {
+    color: #555;
+    font-size: 13px;
+    margin-bottom: 4px;
+    line-height: 1.7;
+  }
+
+  .project ul {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  .project ul li {
+    position: relative;
+    padding-left: 16px;
+    color: #555;
+    font-size: 13px;
+    margin-bottom: 3px;
+    line-height: 1.7;
+  }
+
+  .project ul li::before {
+    content: "▸";
+    position: absolute;
+    left: 0;
+    color: #3498db;
+    font-size: 11px;
+  }
+
+  .tech-tags {
+    margin-top: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tech-tag {
+    background: #eef5fb;
+    color: #2980b9;
+    font-size: 12px;
+    padding: 2px 10px;
+    border-radius: 3px;
+  }
+
+  /* Internship */
+  .internship {
+    margin-bottom: 14px;
+  }
+
+  .internship-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 4px;
+  }
+
+  .internship-header .company {
+    font-size: 15px;
+    font-weight: 600;
+    color: #2c3e50;
+  }
+
+  .internship-header .date {
+    font-size: 13px;
+    color: #999;
+    white-space: nowrap;
+  }
+
+  .internship-desc {
+    color: #555;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  /* Skills */
+  .skill-group {
+    margin-bottom: 8px;
+  }
+
+  .skill-group .skill-label {
+    font-weight: 600;
+    color: #2c3e50;
+    font-size: 13px;
+    display: inline-block;
+    min-width: 80px;
+  }
+
+  .skill-group .skill-content {
+    color: #555;
+    font-size: 13px;
+  }
+
+  /* Certificates */
+  .certs {
+    color: #555;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .certs span {
+    display: inline-block;
+    margin-right: 24px;
+  }
+
+  /* Self Evaluation */
+  .self-eval {
+    color: #555;
+    font-size: 13px;
+    line-height: 1.8;
+    text-align: justify;
+  }
+
+  /* Print styles */
+  @media print {
+    body {
+      background: none;
+      padding: 0;
+    }
+    .page {
+      box-shadow: none;
+      width: 100%;
+    }
+    .photo-tip {
+      display: none;
+    }
+    .photo-box {
+      border: 1px solid #ccc;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-left">
+      <h1>曲文新</h1>
+      <div class="contact-row">
+        <span>📧 2216474690@qq.com</span>
+        <span>📱 13081338816</span>
+      </div>
+      <div class="subtitle">物联网工程 · 本科在读 &nbsp;|&nbsp; 男 · 22岁 · 辽宁</div>
+    </div>
+    <div class="photo-area" onclick="document.getElementById('photoInput').click()" title="点击上传照片">
+      <div class="photo-box" id="photoBox">
+        <img id="photoImg" src="" alt="照片">
+        <div class="photo-placeholder">
+          <span class="icon">📷</span>
+          点击上传<br>证件照
+        </div>
+      </div>
+      <div class="photo-tip">点击更换照片</div>
+    </div>
+    <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="handlePhotoUpload(event)">
+  </div>
+
+  <!-- Content -->
+  <div class="content">
+
+    <!-- 教育背景 -->
+    <div class="section">
+      <div class="section-title">教育背景</div>
+      <div class="edu-block">
+        <div>
+          <span class="school">沈阳航空航天大学</span>
+          <span class="major">物联网工程（本科）</span>
+        </div>
+        <span class="date">2022.09 ~ 至今</span>
+      </div>
+      <div class="courses">
+        主修课程：模拟电子线路、电路、数字电路、面向对象编程、单片微型计算机原理、计算机组成原理
+      </div>
+    </div>
+
+    <!-- 项目经验 -->
+    <div class="section">
+      <div class="section-title">项目经验</div>
+
+      <!-- Project 1: FHSS -->
+      <div class="project">
+        <div class="project-header">
+          <span class="project-name">基于 STM32 与 NRF24L01 的跳频通信系统（FHSS）</span>
+          <span class="project-date">2026.01 ~ 至今</span>
+        </div>
+        <div class="project-desc">
+          设计并实现了一套主从式跳频通信系统，解决单频点通信易受干扰、丢包率高的痛点。系统由 Master 与 Slave 两个节点构成，具备自动跳频、硬件级 ACK 应答及失锁快速恢复能力，并内置实时统计功能以评估链路质量。
+        </div>
+        <ul>
+          <li><strong>跳频同步协议：</strong>自定义 4 字节协议头（包类型/序列号/跳频索引/节拍计数），Slave 单包同步延迟小于 50ms</li>
+          <li><strong>硬件自动应答：</strong>利用 NRF24L01 增强型 ShockBurst，应答延迟降至 250μs 级，无需软件干预</li>
+          <li><strong>失锁恢复：</strong>Master 连续 500ms 未收到 ACK 自动发送同步包；Slave 快速扫描（20ms/跳），失联后 1s 内重建链路</li>
+          <li><strong>统计与调试：</strong>每秒输出发送成功率、接收计数、信道锁定状态，便于干扰环境下评估链路质量</li>
+          <li><strong>重传策略：</strong>自动重传 15 次，恶劣信道下仍保证可靠传输，不阻塞主循环</li>
+        </ul>
+        <div class="project-desc" style="margin-top:6px;">
+          <strong>成果：</strong>室内 WiFi 干扰环境下通信距离达 30m（0dBm），丢包率 &lt;5%；同步建立 &lt;100ms；代码模块化，抽象 hop_protocol 层，可移植至其他 SPI 无线模块。
+        </div>
+        <div class="tech-tags">
+          <span class="tech-tag">STM32F103</span>
+          <span class="tech-tag">NRF24L01+</span>
+          <span class="tech-tag">FHSS</span>
+          <span class="tech-tag">Keil</span>
+          <span class="tech-tag">C（嵌入式）</span>
+          <span class="tech-tag">SPI</span>
+        </div>
+      </div>
+
+      <!-- Project 2: Tlias -->
+      <div class="project">
+        <div class="project-header">
+          <span class="project-name">Tlias 教学管理系统</span>
+          <span class="project-date">2025.07 ~ 2025.09</span>
+        </div>
+        <div class="project-desc">
+          基于 Spring Boot + MyBatis Plus + Vue.js 的前后端分离教学管理系统，涵盖管理员端与用户端，实现人员信息的增删改查及在线状态监控。
+        </div>
+        <ul>
+          <li>独立完成从环境搭建、数据库设计、后端接口开发到前端联调的全流程开发</li>
+          <li>后端采用 SpringBoot 3 + MyBatis + JWT 鉴权，统一异常处理（@ControllerAdvice），事务管理保障数据一致性</li>
+          <li>前端使用 Vue3 + Element Plus 构建管理界面，配合 Axios 完成前后端数据交互</li>
+        </ul>
+        <div class="tech-tags">
+          <span class="tech-tag">SpringBoot 3</span>
+          <span class="tech-tag">MyBatis Plus</span>
+          <span class="tech-tag">Vue3</span>
+          <span class="tech-tag">Element Plus</span>
+          <span class="tech-tag">MySQL</span>
+          <span class="tech-tag">JWT</span>
+          <span class="tech-tag">Maven</span>
+        </div>
+      </div>
+
+      <!-- Project 3: LangGraph AI Agent -->
+      <div class="project">
+        <div class="project-header">
+          <span class="project-name">基于 LangGraph 的多步骤 AI Agent 系统</span>
+          <span class="project-date">个人研究项目</span>
+        </div>
+        <div class="project-desc">
+          基于 LangGraph 的 StateGraph 构建有状态、可循环的 AI Agent，实现 ReAct 模式（思考→行动→观察→循环），突破传统 Chain 的线性执行限制。
+        </div>
+        <ul>
+          <li>设计条件路由（Conditional Edge）机制，实现 LLM 动态决策工具调用、多步骤任务分解与异常回退</li>
+          <li>实现 Function Calling 工具系统（天气查询、数学计算等），通过 ToolNode 编排多工具串联调用与结果聚合</li>
+          <li>基于 LangChain 构建 RAG 系统（文档加载→分块→向量化→检索→生成），集成 LangGraph 实现自适应检索-推理-再检索循环</li>
+          <li>对比 LangChain AgentExecutor / LlamaIndex QueryEngine / LangGraph StateGraph 三种框架，总结出选型方法论：简单任务用 Chain，复杂编排用 Graph，RAG 场景用 LlamaIndex</li>
+          <li>使用 Redis 实现 Agent 状态持久化与并发请求处理；搭建 LLM-as-Judge 评估体系，覆盖工具调用准确率、回答质量与一致性</li>
+        </ul>
+        <div class="tech-tags">
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">LangGraph</span>
+          <span class="tech-tag">LangChain</span>
+          <span class="tech-tag">LlamaIndex</span>
+          <span class="tech-tag">OpenAI API</span>
+          <span class="tech-tag">Function Calling</span>
+          <span class="tech-tag">RAG</span>
+          <span class="tech-tag">Redis</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 实习经验 -->
+    <div class="section">
+      <div class="section-title">实习经历</div>
+
+      <div class="internship">
+        <div class="internship-header">
+          <span class="company">东软集团股份有限公司</span>
+          <span class="date">2025.12 ~ 2026.01</span>
+        </div>
+        <div class="internship-desc">
+          负责 DHT11 温湿度数据采集与可视化系统开发：通过串口接收传感器数据，基于 Qt 框架设计上位机程序，实现数据实时接收与动态折线图绘制，支持时间轴滚动显示，提升了工业数据监控的直观性与实时性。
+        </div>
+      </div>
+
+      <div class="internship">
+        <div class="internship-header">
+          <span class="company">中银热力（校内项目）</span>
+        </div>
+        <div class="internship-desc">
+          参与学校换热站传感器升级项目，部署新型温湿度传感器以实现网络实时数据检测，减少人工巡检频次。负责现场测试协助、传感器安装、定期数据记录与电池更换，保障设备长期稳定运行。
+        </div>
+      </div>
+    </div>
+
+    <!-- 校园经历 -->
+    <div class="section">
+      <div class="section-title">校园经历</div>
+      <div class="internship">
+        <div class="internship-header">
+          <span class="company">运动会志愿者</span>
+          <span class="date">2024.05</span>
+        </div>
+        <div class="internship-desc">
+          负责田径场定点执勤，引导观众与运动员有序通行、劝阻危险穿越行为，保障赛区安全秩序；主动清理看台及赛道周边垃圾，赛后协助回收物资并进行全面清扫。锻炼了长时间专注力与服务意识，获带队老师肯定。
+        </div>
+      </div>
+    </div>
+
+    <!-- 技能特长 -->
+    <div class="section">
+      <div class="section-title">技能特长</div>
+      <div class="skill-group">
+        <span class="skill-label">嵌入式开发</span>
+        <span class="skill-content">熟练掌握 STM32 单片机标准库开发，熟练使用 Keil、VSCode 等工具，了解 FreeRTOS 实时操作系统</span>
+      </div>
+      <div class="skill-group">
+        <span class="skill-label">编程语言</span>
+        <span class="skill-content">熟悉 Java（Spring Boot / Spring Cloud / Spring MVC），Python（YOLO / PyTorch / LLM / RAG / Agent 开发）</span>
+      </div>
+      <div class="skill-group">
+        <span class="skill-label">AI &amp; LLM</span>
+        <span class="skill-content">掌握 LLM 基础原理、RAG 架构、Plan-and-Execute 模式、多 Agent 协作，熟练使用 LangChain / LlamaIndex / LangGraph 框架，了解 Claude Code / Codex 等 AI 编程工具</span>
+      </div>
+      <div class="skill-group">
+        <span class="skill-label">通信协议</span>
+        <span class="skill-content">熟悉 I2C、UART、SPI、UDP、TCP 等协议</span>
+      </div>
+      <div class="skill-group">
+        <span class="skill-label">硬件工具</span>
+        <span class="skill-content">掌握电烙铁焊接、示波器、万用表等调试工具</span>
+      </div>
+    </div>
+
+    <!-- 荣誉证书 -->
+    <div class="section">
+      <div class="section-title">荣誉证书</div>
+      <div class="certs">
+        <span>大学英语四级（CET-4）</span>
+        <span>计算机博弈大赛全国二等奖</span>
+        <span>C1 驾驶证</span>
+      </div>
+    </div>
+
+    <!-- 自我评价 -->
+    <div class="section">
+      <div class="section-title">自我评价</div>
+      <div class="self-eval">
+        具备扎实的嵌入式开发与前后端软件工程能力，能够独立完成从硬件调试到上层应用的全链路项目开发。善于在实践中发现问题、分析问题并推动解决，具有较强的自主学习与动手能力。对 AI 与物联网融合方向有浓厚兴趣，持续跟进 LLM、Agent 等前沿技术。工作细致认真，吃苦耐劳，乐于接受挑战，具备良好的团队协作精神与服务意识。
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function handlePhotoUpload(event) {
+    var file = event.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function(e) {
+      var img = document.getElementById('photoImg');
+      var box = document.getElementById('photoBox');
+      img.src = e.target.result;
+      box.classList.add('has-photo');
+    };
+    reader.readAsDataURL(file);
+  }
+</script>
+
+</body>
+</html>

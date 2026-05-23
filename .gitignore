@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Java compiled files
+*.class
+
+# Environment variables
+.env
+
+# Logs
+*.log
+
+# ChromaDB / Vector store data
+chroma_db/
+chroma_langchain_db/
+
+# Embedded git repos
+11_langgraph_basics/langgraph-example/
